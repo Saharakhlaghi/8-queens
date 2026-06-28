@@ -1,14 +1,14 @@
-
 def print_board(board):
     for x in board:
         line = ""
         for col in range(len(board)):
             if col == x:
-                line = "Q " + line
+                line += "Q "
             else:
-                line = "* " + line
+                line += "* "
         print(line)
     print()
+
 
 def is_safe(board, row, col):
     for i in range(row):
@@ -16,9 +16,10 @@ def is_safe(board, row, col):
             return False
     return True
 
+
 def solve_n_queens(board, row, solution_count):
     if row == len(board):
-        solution_count[0] = 1  + solution_count[0]
+        solution_count[0] += 1
         print(f"Case {solution_count[0]}:")
         print_board(board)
         return
@@ -29,6 +30,14 @@ def solve_n_queens(board, row, solution_count):
             solve_n_queens(board, row + 1, solution_count)
             board[row] = -1
 
+
+n = 8
+board = [-1] * n
+solution_count = [0]
+
+solve_n_queens(board, 0, solution_count)
+
+print(f"Total solutions: {solution_count[0]}")
 
 n = 8
 board = [-1] * n
